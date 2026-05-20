@@ -87,7 +87,14 @@ fullstack = [
   "dioxus-config-macro/fullstack",
   "dep:serde",
   "dioxus-web?/document",
-  "dioxus-web?/hydrate",
+  # Hydrate intentionally NOT pulled in by fullstack. Patched fork — see
+  # the consumer's workspace Cargo.toml [patch.crates-io]. The unpatched
+  # upstream auto-enables `dioxus-web/hydrate` here, which bakes SSR
+  # hydration init into the WASM client and traps with
+  # `InvalidCharacterError: atob(window.initial_dioxus_hydration_data)`
+  # when the bundle is served statically (e.g. Tauri's iOS protocol
+  # handler — no SSR to inject the script tag). SSR builds opt into
+  # hydrate explicitly via their own `server` feature.
   "dioxus-server?/document",
   "dioxus-web?/devtools",
   "dioxus-web?/mounted",
